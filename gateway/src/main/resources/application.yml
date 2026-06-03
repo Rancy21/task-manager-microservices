@@ -1,0 +1,37 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gateway
+  cloud:
+    gateway:
+      globalcors:
+        cors-configurations:
+          "[/**]":
+            allowedOrigins: "*"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+
+      routes:
+        # Auth Service - forwards /api/auth/** unchanged
+        - id: auth-service
+          uri: http://auth-service:8081
+          predicates:
+            - Path=/api/auth/**
+
+        # Task Service - forwards /api/tasks/** unchanged
+        - id: task-service
+          uri: http://task-service:8082
+          predicates:
+            - Path=/api/tasks/**
+
+        # Notification Service - forwards /api/notifications/** unchanged
+        - id: notification-service
+          uri: http://notification-service:8083
+          predicates:
+            - Path=/api/notifications/**
+
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
